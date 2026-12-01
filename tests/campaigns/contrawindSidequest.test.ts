@@ -118,6 +118,7 @@ describe('Contravento sidequest scene state', () => {
       expect(intro, `${hubId}: intro choice`).toMatchObject({
         visibleWhen: {
           all: [
+            { flag: 'frost_camp_rested' },
             { noFlag: 'contrawind_horde_defeated' },
             { noFlag: 'contrawind_parley_attempted' },
           ],
@@ -141,6 +142,7 @@ describe('Contravento sidequest scene state', () => {
       ).toMatchObject({
         visibleWhen: {
           all: [
+            { flag: 'frost_camp_rested' },
             { flag: 'contrawind_horde_defeated' },
             { noFlag: 'contrawind_parley_attempted' },
           ],
@@ -152,14 +154,21 @@ describe('Contravento sidequest scene state', () => {
           (choice) => choice.next === 'act5/frost_contrawind/merchant'
         )?.visibleWhen,
         `${hubId}: merchant state`
-      ).toEqual({ flag: 'contrawind_merchant_unlocked' });
+      ).toEqual({
+        all: [
+          { flag: 'frost_camp_rested' },
+          { flag: 'contrawind_merchant_unlocked' },
+        ],
+      });
 
       expect(
         hub?.frontmatter.choices.find(
           (choice) => choice.next === 'act5/frost_contrawind/rejected'
         )?.visibleWhen,
         `${hubId}: rejected state`
-      ).toEqual({ flag: 'contrawind_parley_failed' });
+      ).toEqual({
+        all: [{ flag: 'frost_camp_rested' }, { flag: 'contrawind_parley_failed' }],
+      });
     }
   });
 
@@ -170,13 +179,21 @@ describe('Contravento sidequest scene state', () => {
       const choices = scenes.get(hubId)?.frontmatter.choices ?? [];
       const rowsFor = (level: number, flags: Record<string, boolean>) => {
         const base = createStateWithHero({ level });
-        return buildStoryChoiceRows(choices, { ...base, flags }).filter((row) =>
+        // Every Contrawind hub choice is gated behind resting at the frost camp.
+        return buildStoryChoiceRows(choices, {
+          ...base,
+          flags: { frost_camp_rested: true, ...flags },
+        }).filter((row) =>
           row.choice.next ? CONTRAWIND_HUB_TARGETS.has(row.choice.next) : false
         );
       };
       const summary = (rows: ReturnType<typeof rowsFor>) =>
         rows.map((row) => [row.kind, row.choice.next]);
 
+      expect(
+        summary(rowsFor(18, { frost_camp_rested: false })),
+        `${hubId}: before resting at camp`
+      ).toEqual([]);
       expect(summary(rowsFor(17, {})), `${hubId}: blocked`).toEqual([
         ['locked', 'act5/frost_contrawind/intro'],
       ]);
