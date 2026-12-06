@@ -1,4 +1,10 @@
 import { isCampaignRegistered } from '../campaigns/registry.ts';
+import type { Locale } from '../i18n/locale.ts';
+
+const LOCALE_PATH: Record<Locale, string> = {
+  'pt-BR': 'pt',
+  'en-US': 'en',
+};
 
 export type AppView = 'game' | 'scenes-graph' | 'dev';
 
@@ -28,10 +34,22 @@ export type DevToolsLinkOptions = {
   asciiSort?: DevToolsAsciiSort | null;
 };
 
-/** Reads `?lang=` once at boot; normalized to pt-BR or en-US when supported. */
+/** Lê o idioma da URL: caminho `/pt/` ou `/en/` tem prioridade; `?lang=` continua aceito. */
 export function resolveLangFromLocation(): string | null {
+  const pathMatch = window.location.pathname.match(/\/(pt|en)\/?$/);
+  if (pathMatch) return pathMatch[1] === 'pt' ? 'pt-BR' : 'en-US';
   const q = new URLSearchParams(window.location.search).get('lang');
   return q && q.trim() ? q.trim() : null;
+}
+
+/** Atualiza o caminho para `/pt/` ou `/en/` sem recarregar nem perder o estado da partida. */
+export function replaceLocalePath(locale: Locale): void {
+  const u = new URL(window.location.href);
+  const match = u.pathname.match(/\/(pt|en)\/?$/);
+  if (!match) return;
+  const nextPath = `${u.pathname.slice(0, match.index)}/${LOCALE_PATH[locale]}/`;
+  if (nextPath === u.pathname) return;
+  window.history.replaceState(null, '', `${nextPath}${u.search}${u.hash}`);
 }
 
 /** Reads `?campaign=<id>`; falls back to calvario if missing or unknown. */

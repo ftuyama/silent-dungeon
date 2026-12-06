@@ -1,4 +1,5 @@
 import { Buffer } from 'node:buffer';
+import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv } from 'vite';
 import { normalizePexelsSearchResponse } from './src/dev/pexelsImageSearch.ts';
 import { asciiSceneDevManifestPlugin } from './scripts/vite-ascii-scene-manifest-plugin.mjs';
@@ -26,6 +27,15 @@ export default defineConfig(({ mode }) => {
   const viteEnv = loadEnv(mode, process.cwd(), '');
   return {
     base: './',
+    build: {
+      rollupOptions: {
+        input: {
+          main: fileURLToPath(new URL('./index.html', import.meta.url)),
+          pt: fileURLToPath(new URL('./pt/index.html', import.meta.url)),
+          en: fileURLToPath(new URL('./en/index.html', import.meta.url)),
+        },
+      },
+    },
     plugins: [
       asciiSceneDevManifestPlugin(),
       {

@@ -1,0 +1,89 @@
+/* Shell estático das páginas de idioma: visível sem JavaScript, substituído pelo jogo quando o app monta. */
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #0a0c0b;
+  color: #c9b89a;
+}
+
+body.static-page {
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.6;
+}
+
+.static-shell {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+
+.static-shell h1 {
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.2;
+  color: #e6dcc4;
+}
+
+.static-shell h1 span {
+  font-size: 0.55em;
+  font-weight: normal;
+  color: #6e8f6a;
+}
+
+.static-shell .eyebrow {
+  margin: 0;
+  color: #6e8f6a;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.static-shell p {
+  margin: 0 0 1rem;
+}
+
+.static-shell a {
+  color: #9fce9a;
+}
+
+.static-shell .lang-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.static-shell .lang-links a {
+  display: inline-block;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid #3d5a3a;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.static-shell .lang-links a:hover,
+.static-shell .lang-links a:focus-visible {
+  border-color: #9fce9a;
+}
+
+.static-shell .muted {
+  color: #7f7562;
+  font-size: 0.9rem;
+}
+
+.static-shell ul {
+  padding-left: 1.25rem;
+}
+
+.static-shell li {
+  margin-bottom: 0.35rem;
+}

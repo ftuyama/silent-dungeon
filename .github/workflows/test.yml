@@ -22,6 +22,7 @@ jobs:
       - run: npm run check:ascii-art
       - run: npm run validate:i18n
       - run: npm run validate:i18n:translations
+      - run: npm run check:seo
       - run: npm run check:engine-boundaries
       - run: npm run build
       - run: npm run test

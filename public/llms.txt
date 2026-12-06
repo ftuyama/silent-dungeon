@@ -4,7 +4,8 @@
 
 ## Play
 
-- [Play in browser](https://ftuyama.github.io/silent-dungeon/): Official web version — no install required.
+- [Play in English](https://ftuyama.github.io/silent-dungeon/en/): Official web version — no install required.
+- [Jogar em português (Brasil)](https://ftuyama.github.io/silent-dungeon/pt/): Versão oficial no navegador — sem instalação.
 
 ## About the game
 

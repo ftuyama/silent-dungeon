@@ -12,6 +12,7 @@
     "validate:scenes": "node scripts/validate-scenes.mjs",
     "validate:unreachable": "node scripts/find-unreachable-scenes.mjs",
     "validate:i18n": "node scripts/i18n/validate-locale-parity.mjs",
+    "check:seo": "node scripts/check-seo-pages.mjs",
     "validate:i18n:translations": "node scripts/i18n/validate-i18n-translations.mjs",
     "validate:release": "node scripts/validate-release.mjs",
     "i18n:extract-entities": "node scripts/i18n/extract-campaign-locale.mjs",
