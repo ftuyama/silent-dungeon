@@ -34,6 +34,20 @@ export default defineConfig(({ mode }) => {
           pt: fileURLToPath(new URL('./pt/index.html', import.meta.url)),
           en: fileURLToPath(new URL('./en/index.html', import.meta.url)),
         },
+        output: {
+          manualChunks(id) {
+            const path = id.replaceAll('\\', '/');
+            if (path.includes('/src/campaigns/calvario/ascii/scenes/') || path.endsWith('/src/campaigns/calvario/ascii/art.ts')) {
+              return 'calvario-art';
+            }
+            if (path.includes('/src/campaigns/calvario/ascii/sprites/') || path.endsWith('/itemSprites.ts') || path.endsWith('/enemySprites.ts')) {
+              return 'calvario-sprites';
+            }
+            if (path.includes('/src/campaigns/calvario/scenes/')) return 'calvario-scenes';
+            if (path.includes('/src/campaigns/calvario/locales/')) return 'calvario-locales';
+            return undefined;
+          },
+        },
       },
     },
     plugins: [

@@ -7,7 +7,7 @@
 
     <meta
       name="description"
-      content="The Silent Dungeon: a dark fantasy text game in the browser with branching narrative, turn-based combat, Braille ASCII art and a multi-act campaign. Play free in English."
+      content="The Silent Dungeon: a dark fantasy text game in the browser with branching narrative, turn-based combat, Braille ASCII art and a multi-act campaign. Play free."
     />
     <meta
       name="keywords"
@@ -42,6 +42,8 @@
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="pt_BR" />
     <meta property="og:image" content="https://ftuyama.github.io/silent-dungeon/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="A scene from The Silent Dungeon with ASCII narrative and choice options" />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -56,29 +58,72 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": ["VideoGame", "WebApplication"],
-        "name": "The Silent Dungeon",
-        "alternateName": "A Masmorra do Silêncio",
-        "description": "Dark fantasy interactive fiction with branching narrative, turn-based combat, Braille ASCII art and a multi-act campaign. Play free in the browser in English.",
-        "url": "https://ftuyama.github.io/silent-dungeon/en/",
-        "inLanguage": "en",
-        "genre": ["Dark fantasy", "Interactive fiction", "Dungeon crawler"],
-        "gamePlatform": "Web browser",
-        "applicationCategory": "Game",
-        "operatingSystem": "Any",
-        "browserRequirements": "Requires JavaScript",
-        "author": {
-          "@type": "Person",
-          "name": "Felipe Tuyama",
-          "url": "https://ftuyama.github.io/"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock"
-        },
-        "image": "https://ftuyama.github.io/silent-dungeon/og-image.png"
+        "@graph": [
+          {
+            "@context": "https://schema.org",
+            "@type": [
+              "VideoGame",
+              "WebApplication"
+            ],
+            "name": "The Silent Dungeon",
+            "alternateName": "A Masmorra do Silêncio",
+            "description": "Dark fantasy interactive fiction with branching narrative, turn-based combat, Braille ASCII art and a multi-act campaign. Play free in the browser in English.",
+            "url": "https://ftuyama.github.io/silent-dungeon/en/",
+            "inLanguage": "en",
+            "genre": [
+              "Dark fantasy",
+              "Interactive fiction",
+              "Dungeon crawler"
+            ],
+            "gamePlatform": "Web browser",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "author": {
+              "@type": "Person",
+              "name": "Felipe Tuyama",
+              "url": "https://ftuyama.github.io/"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock"
+            },
+            "image": "https://ftuyama.github.io/silent-dungeon/og-image.png"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://ftuyama.github.io/silent-dungeon/en/#faq",
+            "inLanguage": "en",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do you play The Silent Dungeon?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open the page in your browser and pick one of the choices in each scene. No install or account is needed; progress is saved in your browser."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is the game free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The Silent Dungeon is free to play in the browser in English or Brazilian Portuguese."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do controls and combat work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You advance by choosing text options. Combat is turn-based, with initiative, physical attacks, spells and resources such as supply, faith, corruption and gold."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
   </head>
@@ -104,6 +149,34 @@
           Also available in
           <a href="../pt/" hreflang="pt-BR" lang="pt-BR">português (Brasil)</a>.
         </p>
+        <section class="static-about" aria-labelledby="how-to-play">
+          <h2 id="how-to-play">How to play</h2>
+          <p>
+            The Silent Dungeon is text-based interactive fiction: every scene presents a situation,
+            Braille ASCII art and a set of choices. Your decisions change resources, faction
+            reputation and the course of the campaign across several acts.
+          </p>
+          <p>
+            To start, pick an option and follow the outcome on the page. The game works on desktop
+            and mobile with no installation, and saves your progress locally in the browser so you
+            can return later.
+          </p>
+          <h2>Combat, exploration and choices</h2>
+          <p>
+            Combat is turn-based, with initiative, physical attacks, spells and resources such as
+            supply, faith, corruption and gold. Between fights you explore dungeons, talk to
+            companions and decide whom to trust — and each path can lead to a different ending.
+          </p>
+          <h2>Frequently asked questions</h2>
+          <dl class="static-faq">
+            <dt>How do you play The Silent Dungeon?</dt>
+            <dd>Open the page in your browser and pick one of the choices in each scene. No install or account is needed; progress is saved in your browser.</dd>
+            <dt>Is the game free?</dt>
+            <dd>Yes. The Silent Dungeon is free to play in the browser in English or Brazilian Portuguese.</dd>
+            <dt>How do controls and combat work?</dt>
+            <dd>You advance by choosing text options. Combat is turn-based, with initiative, physical attacks, spells and resources such as supply, faith, corruption and gold.</dd>
+          </dl>
+        </section>
         <p class="muted">
           The game requires JavaScript. Enable JavaScript in your browser to play. Content warning:
           death, cult themes and implied violence.

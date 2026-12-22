@@ -87,3 +87,31 @@ body.static-page {
 .static-shell li {
   margin-bottom: 0.35rem;
 }
+
+.static-shell .static-about {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #263326;
+}
+
+.static-shell h2 {
+  margin: 1.8rem 0 0.6rem;
+  font-size: clamp(1.2rem, 3vw, 1.45rem);
+  line-height: 1.25;
+  color: #e6dcc4;
+}
+
+.static-shell .static-faq {
+  margin: 0;
+}
+
+.static-shell .static-faq dt {
+  margin-top: 1.1rem;
+  font-weight: 700;
+  color: #e6dcc4;
+}
+
+.static-shell .static-faq dd {
+  margin: 0.35rem 0 0;
+  color: #a99c84;
+}

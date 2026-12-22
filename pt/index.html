@@ -7,7 +7,7 @@
 
     <meta
       name="description"
-      content="A Masmorra do Silêncio: jogo de texto e fantasia sombria no navegador, com narrativa ramificada, combate por turnos, arte ASCII Braille e campanha em atos. Jogue grátis em português (Brasil)."
+      content="A Masmorra do Silêncio: ficção interativa de fantasia sombria no navegador, com escolhas, combate por turnos, arte ASCII e campanha em atos. Jogue grátis."
     />
     <meta
       name="keywords"
@@ -42,6 +42,8 @@
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:image" content="https://ftuyama.github.io/silent-dungeon/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Cena de A Masmorra do Silêncio com narrativa ASCII e opções de escolha" />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -56,29 +58,72 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": ["VideoGame", "WebApplication"],
-        "name": "A Masmorra do Silêncio",
-        "alternateName": "The Silent Dungeon",
-        "description": "Ficção interativa de fantasia sombria com narrativa ramificada, combate por turnos, arte ASCII em Braille e uma campanha em atos. Jogue grátis no navegador em português do Brasil.",
-        "url": "https://ftuyama.github.io/silent-dungeon/pt/",
-        "inLanguage": "pt-BR",
-        "genre": ["Dark fantasy", "Interactive fiction", "Dungeon crawler"],
-        "gamePlatform": "Web browser",
-        "applicationCategory": "Game",
-        "operatingSystem": "Any",
-        "browserRequirements": "Requires JavaScript",
-        "author": {
-          "@type": "Person",
-          "name": "Felipe Tuyama",
-          "url": "https://ftuyama.github.io/"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock"
-        },
-        "image": "https://ftuyama.github.io/silent-dungeon/og-image.png"
+        "@graph": [
+          {
+            "@context": "https://schema.org",
+            "@type": [
+              "VideoGame",
+              "WebApplication"
+            ],
+            "name": "A Masmorra do Silêncio",
+            "alternateName": "The Silent Dungeon",
+            "description": "Ficção interativa de fantasia sombria com narrativa ramificada, combate por turnos, arte ASCII em Braille e uma campanha em atos. Jogue grátis no navegador em português do Brasil.",
+            "url": "https://ftuyama.github.io/silent-dungeon/pt/",
+            "inLanguage": "pt-BR",
+            "genre": [
+              "Dark fantasy",
+              "Interactive fiction",
+              "Dungeon crawler"
+            ],
+            "gamePlatform": "Web browser",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "author": {
+              "@type": "Person",
+              "name": "Felipe Tuyama",
+              "url": "https://ftuyama.github.io/"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock"
+            },
+            "image": "https://ftuyama.github.io/silent-dungeon/og-image.png"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://ftuyama.github.io/silent-dungeon/pt/#faq",
+            "inLanguage": "pt-BR",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Como jogar A Masmorra do Silêncio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Abra a página no navegador e escolha uma das opções de cada cena. Não é preciso instalar nada nem criar conta; o progresso fica salvo no próprio navegador."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "O jogo é grátis?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim. A Masmorra do Silêncio é gratuita e roda direto no navegador, em português do Brasil ou inglês."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Como funcionam os controles e o combate?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Você avança selecionando escolhas de texto. O combate é por turnos, com iniciativa, ataques físicos, magias e recursos como suprimento, fé, corrupção e ouro."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
   </head>
@@ -103,6 +148,35 @@
         <p>
           Também disponível em <a href="../en/" hreflang="en" lang="en">English</a>.
         </p>
+        <section class="static-about" aria-labelledby="how-to-play">
+          <h2 id="how-to-play">Como jogar</h2>
+          <p>
+            A Masmorra do Silêncio é uma ficção interativa por texto: cada cena apresenta uma
+            situação, arte ASCII em Braille e um conjunto de escolhas. Suas decisões alteram
+            recursos, reputação com as facções e o rumo da campanha em atos.
+          </p>
+          <p>
+            Para começar, escolha uma opção e acompanhe o resultado na própria página. O jogo
+            funciona no computador e no celular, sem instalação, e guarda o progresso localmente no
+            navegador para você continuar depois.
+          </p>
+          <h2>Combate, exploração e escolhas</h2>
+          <p>
+            O combate acontece por turnos, com iniciativa, ataques físicos, magias e recursos como
+            suprimento, fé, corrupção e ouro. Entre os confrontos, você explora masmorras, conversa
+            com companheiros e decide em quem confiar — e cada caminho pode levar a um final
+            diferente.
+          </p>
+          <h2>Perguntas frequentes</h2>
+          <dl class="static-faq">
+            <dt>Como jogar A Masmorra do Silêncio?</dt>
+            <dd>Abra a página no navegador e escolha uma das opções de cada cena. Não é preciso instalar nada nem criar conta; o progresso fica salvo no próprio navegador.</dd>
+            <dt>O jogo é grátis?</dt>
+            <dd>Sim. A Masmorra do Silêncio é gratuita e roda direto no navegador, em português do Brasil ou inglês.</dd>
+            <dt>Como funcionam os controles e o combate?</dt>
+            <dd>Você avança selecionando escolhas de texto. O combate é por turnos, com iniciativa, ataques físicos, magias e recursos como suprimento, fé, corrupção e ouro.</dd>
+          </dl>
+        </section>
         <p class="muted">
           O jogo requer JavaScript. Ative JavaScript no navegador para jogar. Aviso de conteúdo:
           morte, temas de culto e violência implícita.
